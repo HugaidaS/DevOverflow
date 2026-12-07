@@ -216,8 +216,9 @@ export async function getQuestion(
 
   const { questionId } = validationResult.params!;
   try {
-    const question = await QuestionModel.findById(questionId).populate("tags");
-    console.log(question, "question");
+    const question = await QuestionModel.findById(questionId)
+      .populate("tags")
+      .populate("author");
     if (!question) {
       throw new Error("Failed to get question");
     }
